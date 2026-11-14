@@ -8,9 +8,13 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import pl.wsb.zaklepmiejsce.booking.entity.DeskBooking;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "desk")
@@ -35,6 +39,9 @@ public class Desk {
 
     @Column(name = "active", nullable = false)
     private Boolean active;
+
+    @OneToMany(mappedBy = "desk")
+    private List<DeskBooking> bookings = new ArrayList<>();
 
     protected Desk() {
     }
@@ -69,5 +76,9 @@ public class Desk {
 
     public Boolean getActive() {
         return active;
+    }
+
+    public List<DeskBooking> getBookings() {
+        return bookings;
     }
 }

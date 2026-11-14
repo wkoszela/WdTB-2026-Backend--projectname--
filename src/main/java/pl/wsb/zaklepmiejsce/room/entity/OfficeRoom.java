@@ -5,7 +5,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "office_room")
@@ -29,6 +35,12 @@ public class OfficeRoom {
 
     @Column(name = "description", length = 200)
     private String description;
+
+    @ManyToMany
+    @JoinTable(name = "office_room_equipment",
+            joinColumns = @JoinColumn(name = "office_room_id"),
+            inverseJoinColumns = @JoinColumn(name = "equipment_id"))
+    private Set<Equipment> equipment = new HashSet<>();
 
     protected OfficeRoom() {
     }
@@ -63,5 +75,9 @@ public class OfficeRoom {
 
     public String getDescription() {
         return description;
+    }
+
+    public Set<Equipment> getEquipment() {
+        return equipment;
     }
 }
