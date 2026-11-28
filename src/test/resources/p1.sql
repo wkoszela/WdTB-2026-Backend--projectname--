@@ -1,0 +1,3 @@
+insert into desk_booking (resource_code, user_email, booking_date, status, notes, desk_id, user_account_id) values
+                                                                                                                ('DESK-A01', 's401566@student.wroclaw.merito.pl', '2026-11-20', 'CONFIRMED', 'Dodatkowa rezerwacja do testu P1', 1, 2),
+                                                                                                                ('DESK-A01', 'wrx81888@student.wroclaw.merito.pl', '2026-11-10', 'CANCELLED', 'Starsza rezerwacja do testu P1', 1, 3);
