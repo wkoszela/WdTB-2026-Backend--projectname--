@@ -1,4 +1,4 @@
-package pl.wsb.faceittracker.tracker.repository;
+package pl.wsb.faceittracker.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import pl.wsb.faceittracker.tracker.entity.Player;
