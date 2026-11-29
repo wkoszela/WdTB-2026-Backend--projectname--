@@ -1,36 +1,36 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Backend działa · WdTB-2026-Backend</title>
-<style>
-  :root { --ink: #141e50; --blue: #006efa; --muted: #5b6685; --line: #d5def0; --bg: #f5f8fd; --tint: #e8f0ff; --ok: #1d7a4c; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; padding: 32px 20px 64px; }
-  main { max-width: 860px; margin: 0 auto; display: grid; gap: 28px; }
-  header { display: grid; gap: 14px; }
-  .logo { height: 60px; width: auto; }
-  h1 { margin: 0; font-size: clamp(28px, 5vw, 42px); line-height: 1.1; }
-  h2 { margin: 0 0 10px; font-size: 20px; }
-  h3 { margin: 18px 0 6px; font-size: 16px; }
-  p { margin: 0; }
-  .status { display: inline-flex; gap: 10px; align-items: center; font-weight: 600; color: var(--ok); }
-  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px #d6f0e0; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
-  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; background: var(--tint); padding: 2px 6px; border-radius: 5px; }
-  .btn { display: inline-block; margin-top: 12px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 8px; }
-  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-  table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 15px; }
-  td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  td:first-child { color: var(--muted); white-space: nowrap; width: 1%; }
-  ol { margin: 8px 0 0; padding-left: 22px; }
-  li + li { margin-top: 4px; }
-  .muted { color: var(--muted); font-size: 14px; }
-  .project { border: 2px solid var(--blue); }
-  .project .pitch { font-size: 18px; margin-bottom: 6px; }
-  pre { background: var(--tint); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0 0; font-size: 14px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backend działa · WdTB-2026-Backend</title>
+  <style>
+    :root { --ink: #141e50; --blue: #006efa; --muted: #5b6685; --line: #d5def0; --bg: #f5f8fd; --tint: #e8f0ff; --ok: #1d7a4c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; padding: 32px 20px 64px; }
+    main { max-width: 860px; margin: 0 auto; display: grid; gap: 28px; }
+    header { display: grid; gap: 14px; }
+    .logo { height: 60px; width: auto; }
+    h1 { margin: 0; font-size: clamp(28px, 5vw, 42px); line-height: 1.1; }
+    h2 { margin: 0 0 10px; font-size: 20px; }
+    h3 { margin: 18px 0 6px; font-size: 16px; }
+    p { margin: 0; }
+    .status { display: inline-flex; gap: 10px; align-items: center; font-weight: 600; color: var(--ok); }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px #d6f0e0; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; background: var(--tint); padding: 2px 6px; border-radius: 5px; }
+    .btn { display: inline-block; margin-top: 12px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 8px; }
+    .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 15px; }
+    td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:first-child { color: var(--muted); white-space: nowrap; width: 1%; }
+    ol { margin: 8px 0 0; padding-left: 22px; }
+    li + li { margin-top: 4px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .project { border: 2px solid var(--blue); }
+    .project .pitch { font-size: 18px; margin-bottom: 6px; }
+    pre { background: var(--tint); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0 0; font-size: 14px; }
+  </style>
 </head>
 <body>
 <main>
@@ -46,16 +46,16 @@
   <!-- LAB 01: wizytówka Waszego projektu, na jej podstawie prezentujecie projekt na początku LAB 02.
        Zastąpcie wszystkie znaczniki „uzupełnij” w nawiasach kwadratowych (reguła R1.04). -->
   <section class="card project">
-    <h2>[uzupełnij: nazwa projektu]</h2>
-    <p class="pitch">[uzupełnij: jedno zdanie – jaki problem rozwiązuje aplikacja i dla kogo]</p>
+    <h2>Gym - System Zarządzania Siłownią</h2>
+    <p class="pitch">Aplikacja ułatwiająca kontrolę ważności karnetów, rezerwację miejsc na limitowanych zajęciach grupowych oraz zarządzanie grafikiem przez trenerów.</p>
     <table>
-      <tr><td>Autorzy</td><td>[uzupełnij: imiona i nazwiska, grupa]</td></tr>
-      <tr><td>Dla kogo</td><td>[uzupełnij: persona, np. „Anna, właścicielka kawiarni, chce przyjmować rezerwacje stolików online”]</td></tr>
-      <tr><td>Najważniejsze funkcje</td><td>[uzupełnij: 3 funkcje, np. lista stolików, rezerwacja, raport dla właściciela]</td></tr>
+      <tr><td>Autorzy</td><td>Dominika Tułacz, Jakub Radzik, Radek Świercz</td></tr>
+      <tr><td>Dla kogo</td><td>Aktywny klubowicz, który chce mieć gwarancję miejsca na ulubionym treningu i szybki wstęp do klubu na podstawie ważnego karnetu. Trener, który potrzebuje przejrzystego grafiku swoich zajęć.</td></tr>
+      <tr><td>Najważniejsze funkcje</td><td>Zakup i automatyczna weryfikacja ważności karnetu, zapisy na zajęcia z limitem miejsc, panel trenera do zarządzania harmonogramem zajęć.</td></tr>
     </table>
     <h3>Zmiany w projekcie</h3>
     <ul>
-      <li><b>LAB 01:</b> [uzupełnij: co zmieniliście, np. nazwa projektu, konta zespołu, wizytówka]</li>
+      <li><b>LAB 01:</b> Zmiana nazwy pakietu na pl.wsb.gym i konfiguracja pliku pom.xml, inicjalizacja repozytorium (fork) pod nową nazwą, dodanie kont zespołu do testowej bazy danych H2 oraz przygotowanie pierwszej wersji wizytówki projektu w HTML.</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
