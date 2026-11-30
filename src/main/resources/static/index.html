@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Backend działa · WdTB-2026-Backend</title>
+<title>Wtopa · WdTB-2026-Backend</title>
 <style>
   :root { --ink: #141e50; --blue: #006efa; --muted: #5b6685; --line: #d5def0; --bg: #f5f8fd; --tint: #e8f0ff; --ok: #1d7a4c; }
   * { box-sizing: border-box; }
@@ -38,26 +38,27 @@
     <img class="logo" src="merito-logo.png" alt="Uniwersytet WSB Merito Wrocław">
     <span class="status"><span class="dot" aria-hidden="true"></span>Backend działa</span>
     <h1>Wprowadzenie do technologii backendowych</h1>
-    <p>Tę stronę serwuje Wasza aplikacja Spring Boot z pliku <code>src/main/resources/static/index.html</code>.
-       Na LAB 01 wypełnijcie poniższą wizytówkę projektu. LAB 02 zaczyna się od jej prezentacji:
-       uruchamiacie aplikację i pokazujecie tę stronę.</p>
+    <p>Tę stronę serwuje aplikacja Spring Boot z pliku <code>src/main/resources/static/index.html</code>.</p>
   </header>
 
-  <!-- LAB 01: wizytówka Waszego projektu, na jej podstawie prezentujecie projekt na początku LAB 02.
-       Zastąpcie wszystkie znaczniki „uzupełnij” w nawiasach kwadratowych (reguła R1.04). -->
   <section class="card project">
-    <h2>[uzupełnij: nazwa projektu]</h2>
-    <p class="pitch">[uzupełnij: jedno zdanie – jaki problem rozwiązuje aplikacja i dla kogo]</p>
+    <h2>Wtopa</h2>
+    <p class="pitch">Trenażer kryzysów PR: agencja puszcza juniorom fikcyjną aferę i mierzy, kto zareagował po 3 minutach, a kto po 40.</p>
     <table>
-      <tr><td>Autorzy</td><td>[uzupełnij: imiona i nazwiska, grupa]</td></tr>
-      <tr><td>Dla kogo</td><td>[uzupełnij: persona, np. „Anna, właścicielka kawiarni, chce przyjmować rezerwacje stolików online”]</td></tr>
-      <tr><td>Najważniejsze funkcje</td><td>[uzupełnij: 3 funkcje, np. lista stolików, rezerwacja, raport dla właściciela]</td></tr>
+      <tr><td>Autorzy</td><td id="autorzy"><b>Kajetan Mieloch</b> <span class="muted">· na co dzień przerabia wzmianki z internetu na wykresy i raporty</span><br>
+        <b>Paweł Szydłowski</b><br>
+        <span class="muted">Uniwersytet WSB Merito Wrocław, Grupa 5, niedziela 12:45</span></td></tr>
+      <tr><td>Dla kogo</td><td>Kinga, trenerka komunikacji kryzysowej w agencji PR, chce uczyć juniorów na kryzysach na niby, a nie na prawdziwym kliencie. Chce wiedzieć, kto jak szybko zareagował i ile kosztowała każda odpowiedź.</td></tr>
+      <tr><td>Najważniejsze funkcje</td><td>scenariusze kryzysów z osią czasu postów, sesja treningowa z budżetem i limitem czasu na reakcję, raport końcowy z wynikiem uczestników</td></tr>
     </table>
     <h3>Zmiany w projekcie</h3>
     <ul>
-      <li><b>LAB 01:</b> [uzupełnij: co zmieniliście, np. nazwa projektu, konta zespołu, wizytówka]</li>
+      <li><b>LAB 01:</b> nazwa projektu <code>wtopa</code> w repozytorium, pakiecie i klasie startowej, konta zespołu w <code>data.sql</code>, wersja z numerami indeksów, wizytówka</li>
+      <li><b>LAB 03:</b> relacja wiele-do-jednego: przebieg (<code>scenario_run</code>) wskazuje scenariusz przez <code>scenario_id</code></li>
+      <li><b>LAB 03 (skończony schemat):</b> nowa tabela <code>scenario_post</code> (posty na osi czasu scenariusza, wiele-do-jednego i jeden-do-wielu), <code>users</code> wskazuje konto logowania (jeden-do-jednego), a tabela łącząca <code>scenario_run_participant</code> robi wiele-do-wielu między przebiegami i uczestnikami z punktami, błędami i czasem; schemat w <code>SCHEMAT.md</code></li>
+      <li><b>LAB 03 (LAZY i repozytoria):</b> wszystkie relacje do jednego wiersza pobierane leniwie (<code>FetchType.LAZY</code>), repozytoria <code>ScenarioPostRepository.findByScenario_Name</code> i <code>ScenarioRunParticipantRepository.findByUser_Email</code> z zapytaniami przez relację</li>
     </ul>
-    <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
+    <p class="muted">Koncepcja w całości: <code>KONCEPCJA.md</code> w repozytorium.</p>
   </section>
 
   <section class="card">
