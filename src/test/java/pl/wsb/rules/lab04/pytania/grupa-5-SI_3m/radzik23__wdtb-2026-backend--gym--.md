@@ -24,9 +24,9 @@ Rodzaje zapytań, gałęzie i kryteria oceny: instrukcja LAB 04.
 
 | Id | Metoda w | Test w |
 |---|---|---|
-| P1 | `src/main/java/pl/wsb/gym/member/repository/MemberRepository.java` | `src/test/java/pl/wsb/gym/member/repository/P1MemberRepositoryTest.java` |
-| P2 | `src/main/java/pl/wsb/gym/member/repository/MemberRepository.java` | `src/test/java/pl/wsb/gym/member/repository/P2MemberRepositoryTest.java` |
-| P3 | `src/main/java/pl/wsb/gym/member/repository/MemberRepository.java` | `src/test/java/pl/wsb/gym/member/repository/P3MemberRepositoryTest.java` |
+| P1 | `src/main/java/pl/wsb/gym/member/repository/MemberRepository.java` | `../../../../gym/member` |
+| P2 | `src/main/java/pl/wsb/gym/member/repository/MemberRepository.java` | `../../../../gym/member` |
+| P3 | `src/main/java/pl/wsb/gym/member/repository/MemberRepository.java` | `../../../../gym/member` |
 
 **Podział pracy (rekomendacja).** Potrzebujecie co najmniej 4 repozytoriów (każde dla innej encji), w tym tych z tabeli, i trzech pytań.
 Zalecamy podzielić to między siebie: każda osoba bierze jedno pytanie (razem z jego repozytorium) i robi je na własnej gałęzi `feature/…`
