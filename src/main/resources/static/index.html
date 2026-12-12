@@ -46,16 +46,19 @@
   <!-- LAB 01: wizytówka Waszego projektu, na jej podstawie prezentujecie projekt na początku LAB 02.
        Zastąpcie wszystkie znaczniki „uzupełnij” w nawiasach kwadratowych (reguła R1.04). -->
   <section class="card project">
-    <h2>[uzupełnij: nazwa projektu]</h2>
-    <p class="pitch">[uzupełnij: jedno zdanie – jaki problem rozwiązuje aplikacja i dla kogo]</p>
+    <h2>LoLStats</h2>
+    <p class="pitch">Aplikacja jest skierowana do graczy League of Legends, ułatwia dostęp do statystyk bohaterów i umożliwienie ich prównywania.</p>
     <table>
-      <tr><td>Autorzy</td><td>[uzupełnij: imiona i nazwiska, grupa]</td></tr>
-      <tr><td>Dla kogo</td><td>[uzupełnij: persona, np. „Anna, właścicielka kawiarni, chce przyjmować rezerwacje stolików online”]</td></tr>
-      <tr><td>Najważniejsze funkcje</td><td>[uzupełnij: 3 funkcje, np. lista stolików, rezerwacja, raport dla właściciela]</td></tr>
+      <tr><td>Autorzy</td><td>Wiktor Róg, Szymon Krzysztoń, Jakub Sroka Grupa 1 Zespół 5</td></tr>
+      <tr><td>Dla kogo</td><td>Dla początkujących i zaawansowanych graczy</td></tr>
+      <tr><td>Najważniejsze funkcje</td><td>Pobieranie i aktualizowanie danych z Riot API, przechowywanie danych w lokalnej bazie danych,
+      Wyszukiwanie bohaterów i wyświetlanie ich statystyk.</td></tr>
     </table>
     <h3>Zmiany w projekcie</h3>
     <ul>
-      <li><b>LAB 01:</b> [uzupełnij: co zmieniliście, np. nazwa projektu, konta zespołu, wizytówka]</li>
+      <li><b>LAB 01:</b> Zmieniliśmy wizytówkę projektu</li>
+      <li><b>LAB 02:</b> Encje JPA i dane startowe: tabele <code>champion</code> (z enumem roli i wbudowanymi statystykami <code>BaseStats</code>), <code>item</code>, <code>summoner</code></li>
+      <li><b>LAB 03:</b> Relacje: nowe tabele <code>ability</code> (umiejętności bohatera) i <code>match_participation</code> (wyniki graczy w meczach), polecane przedmioty <code>champion_item</code>, konto gracza powiązane z kontem w aplikacji</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
