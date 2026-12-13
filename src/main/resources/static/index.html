@@ -46,16 +46,19 @@
   <!-- LAB 01: wizytówka Waszego projektu, na jej podstawie prezentujecie projekt na początku LAB 02.
        Zastąpcie wszystkie znaczniki „uzupełnij” w nawiasach kwadratowych (reguła R1.04). -->
   <section class="card project">
-    <h2>[uzupełnij: nazwa projektu]</h2>
-    <p class="pitch">[uzupełnij: jedno zdanie – jaki problem rozwiązuje aplikacja i dla kogo]</p>
+    <h2>Kręgielnia</h2>
+    <p class="pitch">Aplikacja umożliwia zdalną rezerwację torów do gry w kręgle, razem z możliwością dobierania obówia oraz zamawiania jedzenia.</p>
     <table>
-      <tr><td>Autorzy</td><td>[uzupełnij: imiona i nazwiska, grupa]</td></tr>
-      <tr><td>Dla kogo</td><td>[uzupełnij: persona, np. „Anna, właścicielka kawiarni, chce przyjmować rezerwacje stolików online”]</td></tr>
-      <tr><td>Najważniejsze funkcje</td><td>[uzupełnij: 3 funkcje, np. lista stolików, rezerwacja, raport dla właściciela]</td></tr>
+      <tr><td>Autorzy</td><td>Ola Jesionka, Igor Miczyński, Oliwier Śniegocki, Kacper Gwiazda zespół 3</td></tr>
+      <tr><td>Dla kogo</td><td>Marek jest właścicielem kręgielni chce umożliwić klientom indywidualnym oraz grupowym szybką rezerwację online torów do gry w kręgle, wraz z możliwością zamówienia przekąsek i napojów oraz dopasowania sprzętu do gry</td></tr>
+      <tr><td>Najważniejsze funkcje</td><td>Możliwość rezrwacji toru do gry w kręgle, możliwość zamówienia przekąsek do toru, dobór odpowiedniego rozmiaru butów</td></tr>
     </table>
     <h3>Zmiany w projekcie</h3>
     <ul>
-      <li><b>LAB 01:</b> [uzupełnij: co zmieniliście, np. nazwa projektu, konta zespołu, wizytówka]</li>
+      <li><b>LAB 01:</b> Zmieniliśmy nazwę projketu w repozytorium na Guthub oraz odpowiednio dostosowaliśmy pakiet i klasę w środowisku, zedytowaliśmy plik pom.xml, dodając wersję w której znajdują się nasze indeksy, zedytowaliśmy zawartość tabeli data.sql oraz uzupełniliśmy wizytówkę edytując plik index.html</li>
+      <li><b>LAB 02:</b> Utworzyliśmy encje domenowe kręgielni (m.in. bowling_alley, reservations, clients, footwear, orders, products) z odpowiednimi typami kolumn (BigDecimal dla cen/kwot, LocalDate / LocalDateTime, enumy mapowane jako tekst @Enumerated(EnumType.STRING) oraz konstruktory protected wymagane przez JPA) i uzupełniliśmy dane startowe w pliku data.sql. </li>
+      <li><b>LAB 03:</b> Połączyliśmy tabele relacjami między encjami (w tym @ManyToOne, @OneToMany, @OneToOne oraz relacje do konta użytkownika i wiele-do-wielu), uzupełniliśmy klucze obce w data.sql i przygotowaliśmy plik SCHEMAT.md ze schematem bazy danych.</li>
+      <li><b>LAB 04:</b> Dodaliśmy repozytoria Spring Data JPA (rezerwacje, klienci, tory, produkty) i odpowiedzieliśmy na pytania inwestora: P1 – zapytanie pochodne przez relację (rezerwacje toru o podanej nazwie od najwcześniejszego terminu), P2 – zapytanie JPQL z JOIN (klienci z rezerwacją w podanym okresie), P3 – zestawienie GROUP BY do projekcji (najczęściej rezerwowane tory); każde pytanie ma test @DataJpaTest.</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>

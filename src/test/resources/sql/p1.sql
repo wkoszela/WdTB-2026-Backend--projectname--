@@ -1,0 +1,3 @@
+-- Dodatkowe rezerwacje Toru Mistrzów (id 1) tylko na potrzeby testu P1, żeby sprawdzić kolejność po terminie.
+insert into reservations (bowling_alley_id, timestamp, dane_klienta, status_rezerwacji, clients_id, id_zamowienia) values (1, '2026-10-29 12:00:00', 'Anna Nowak', 'POTWIERDZONA', 2, null);
+insert into reservations (bowling_alley_id, timestamp, dane_klienta, status_rezerwacji, clients_id, id_zamowienia) values (1, '2026-10-25 10:00:00', 'Piotr Zieliński', 'OCZEKUJACA', 3, null);
