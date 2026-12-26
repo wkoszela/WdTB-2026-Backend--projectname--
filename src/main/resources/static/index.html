@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Backend działa · WdTB-2026-Backend</title>
+<title>Seansownik · WdTB-2026-Backend</title>
 <style>
   :root { --ink: #141e50; --blue: #006efa; --muted: #5b6685; --line: #d5def0; --bg: #f5f8fd; --tint: #e8f0ff; --ok: #1d7a4c; }
   * { box-sizing: border-box; }
@@ -43,26 +43,27 @@
        uruchamiacie aplikację i pokazujecie tę stronę.</p>
   </header>
 
-  <!-- LAB 01: wizytówka Waszego projektu, na jej podstawie prezentujecie projekt na początku LAB 02.
-       Zastąpcie wszystkie znaczniki „uzupełnij” w nawiasach kwadratowych (reguła R1.04). -->
   <section class="card project">
-    <h2>[uzupełnij: nazwa projektu]</h2>
-    <p class="pitch">[uzupełnij: jedno zdanie – jaki problem rozwiązuje aplikacja i dla kogo]</p>
+    <h2>Seansownik</h2>
+    <p class="pitch">Aplikacja do zarządzania wypożyczalnią filmów, która pomaga właścicielowi szybko obsługiwać rezerwacje, dostępność tytułów i dane klientów.</p>
     <table>
-      <tr><td>Autorzy</td><td>[uzupełnij: imiona i nazwiska, grupa]</td></tr>
-      <tr><td>Dla kogo</td><td>[uzupełnij: persona, np. „Anna, właścicielka kawiarni, chce przyjmować rezerwacje stolików online”]</td></tr>
-      <tr><td>Najważniejsze funkcje</td><td>[uzupełnij: 3 funkcje, np. lista stolików, rezerwacja, raport dla właściciela]</td></tr>
+      <tr><td>Autorzy</td><td>Paweł Muszyński, Dominik Micor, Hubert Nosko</td></tr>
+      <tr><td>Dla kogo</td><td>Właściciel wypożyczalni filmów oraz pracownicy, którzy chcą sprawnie zarządzać wypożyczeniami i stanem magazynu.</td></tr>
+      <tr><td>Najważniejsze funkcje</td><td>Obsługa katalogu filmów, zarządzanie wypożyczeniami i zwrotami, oraz przegląd dostępności tytułów i klientów.</td></tr>
     </table>
     <h3>Zmiany w projekcie</h3>
     <ul>
-      <li><b>LAB 01:</b> [uzupełnij: co zmieniliście, np. nazwa projektu, konta zespołu, wizytówka]</li>
+      <li><b>LAB 01:</b> Zmieniono nazwę projektu na Seansownik, dodano konta zespołu, ustawiono metadane aplikacji oraz przygotowano opis projektu na stronie startowej.</li>
+      <li><b>LAB 02:</b> Dodano encje Film, Customer i Rental oraz dane startowe: po 3 wiersze w tabelach film, customer i rental. Status wypożyczenia jest enumem zapisanym jako tekst, a dane kontaktowe klienta klasą wbudowaną. Na LAB 02 tabele były niezależne.</li>
+      <li><b>LAB 03:</b> Powiązano wypożyczenia z filmami i klientami, a klientów z kontami użytkowników. Dodano listę wypożyczeń klienta, gatunki filmów i tabelę film_genre. Relacje są pobierane leniwie (LAZY). Repozytorium wyszukuje wypożyczenia po imieniu i nazwisku klienta. Diagram bazy znajduje się w SCHEMAT.md.</li>
+      <li><b>LAB 04:</b> Dodano cztery repozytoria oraz zapytania P1 (historia wypożyczeń filmu od najnowszych) i P2 (klienci według statusu wypożyczenia, bez duplikatów). Zapytania sprawdzają testy JPA z osobnymi danymi SQL. Zakres na ocenę 3.</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
 
   <section class="card">
     <h2>1. Zajrzyjcie do bazy danych</h2>
-    <p>Aplikacja ma wbudowaną bazę H2. Na start jest w niej jedna tabela, <code>user_account</code>, z kontami z pliku <code>data.sql</code>.</p>
+    <p>Aplikacja ma wbudowaną bazę H2. Na start są w niej tabele <code>user_account</code> (konta), <code>film</code> (katalog filmów), <code>customer</code> (klienci), <code>rental</code> (wypożyczenia), <code>genre</code> (gatunki) i <code>film_genre</code> (gatunki przypisane do filmów), z danymi z pliku <code>data.sql</code>.</p>
     <table>
       <tr><td>JDBC URL</td><td><code>jdbc:h2:file:./data/wdtb</code></td></tr>
       <tr><td>Użytkownik</td><td><code>sa</code></td></tr>
