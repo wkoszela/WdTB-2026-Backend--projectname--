@@ -38,31 +38,54 @@
     <img class="logo" src="merito-logo.png" alt="Uniwersytet WSB Merito Wrocław">
     <span class="status"><span class="dot" aria-hidden="true"></span>Backend działa</span>
     <h1>Wprowadzenie do technologii backendowych</h1>
-    <p>Tę stronę serwuje Wasza aplikacja Spring Boot z pliku <code>src/main/resources/static/index.html</code>.
-       Na LAB 01 wypełnijcie poniższą wizytówkę projektu. LAB 02 zaczyna się od jej prezentacji:
-       uruchamiacie aplikację i pokazujecie tę stronę.</p>
+    <p>Tę stronę serwuje aplikacja Spring Boot z pliku
+      <code>src/main/resources/static/index.html</code>.
+      Projekt Foodloop rozwijany jest w ramach kolejnych laboratoriów.
+      Poniżej znajduje się opis projektu oraz postęp jego realizacji.</p>
   </header>
 
   <!-- LAB 01: wizytówka Waszego projektu, na jej podstawie prezentujecie projekt na początku LAB 02.
        Zastąpcie wszystkie znaczniki „uzupełnij” w nawiasach kwadratowych (reguła R1.04). -->
+
   <section class="card project">
-    <h2>[uzupełnij: nazwa projektu]</h2>
-    <p class="pitch">[uzupełnij: jedno zdanie – jaki problem rozwiązuje aplikacja i dla kogo]</p>
+    <h2>Foodloop</h2>
+    <p class="pitch">Lokalne piekarnie i kawiarnie mają problem ze sprzedażą niesprzedanego jedzenia pod koniec dnia, co prowadzi do marnowania żywności i strat finansowych.</p>
     <table>
-      <tr><td>Autorzy</td><td>[uzupełnij: imiona i nazwiska, grupa]</td></tr>
-      <tr><td>Dla kogo</td><td>[uzupełnij: persona, np. „Anna, właścicielka kawiarni, chce przyjmować rezerwacje stolików online”]</td></tr>
-      <tr><td>Najważniejsze funkcje</td><td>[uzupełnij: 3 funkcje, np. lista stolików, rezerwacja, raport dla właściciela]</td></tr>
+      <tr><td>Autorzy</td><td>Jeremiasz Zakrzewski i Bruno Maruwka</td></tr>
+      <tr><td>Dla kogo</td><td>Marta, właścicielka małej piekarni, chce łatwo publikować oferty paczek z niesprzedanym pieczywem, zarządzać rezerwacjami i ograniczać straty.</td></tr>
+      <tr>
+      <td>Najważniejsze funkcje</td>
+        <td>
+          <ol>
+            <li>Dodawanie i zarządzanie ofertami paczek z nadwyżkami żywności.</li>
+            <li>Przeglądanie ofert i rezerwowanie dostępnych paczek przez klientów.</li>
+            <li>Obsługa rezerwacji, potwierdzanie odbiorów i raportowanie sprzedaży.</li>
+          </ol>
+        </td>
+      </tr>
     </table>
     <h3>Zmiany w projekcie</h3>
     <ul>
-      <li><b>LAB 01:</b> [uzupełnij: co zmieniliście, np. nazwa projektu, konta zespołu, wizytówka]</li>
+      <li><b>LAB 01:</b>  Wybrano koncepcję FoodLoop, określono problem biznesowy i grupę docelową, zdefiniowano personę oraz trzy najważniejsze funkcje aplikacji.</li>
+      <li>
+        <b>LAB 02:</b> Utworzono encje FoodOffer, Reservation i Pickup.
+        Dodano typy wyliczeniowe OfferStatus i ReservationStatus oraz
+        klasę Address osadzoną w encji Pickup. Przygotowano dane
+        początkowe dla nowych tabel w bazie H2.
+      </li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
 
   <section class="card">
     <h2>1. Zajrzyjcie do bazy danych</h2>
-    <p>Aplikacja ma wbudowaną bazę H2. Na start jest w niej jedna tabela, <code>user_account</code>, z kontami z pliku <code>data.sql</code>.</p>
+    <p>
+      Aplikacja korzysta z wbudowanej bazy danych H2.
+      Dane projektu przechowywane są w tabelach:
+      <code>user_account</code>, <code>food_offer</code>,
+      <code>reservation</code> oraz <code>pickup</code>.
+      Dane początkowe znajdują się w pliku <code>data.sql</code>.
+    </p>
     <table>
       <tr><td>JDBC URL</td><td><code>jdbc:h2:file:./data/wdtb</code></td></tr>
       <tr><td>Użytkownik</td><td><code>sa</code></td></tr>
