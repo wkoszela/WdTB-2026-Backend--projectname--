@@ -46,16 +46,26 @@
   <!-- LAB 01: wizytówka Waszego projektu, na jej podstawie prezentujecie projekt na początku LAB 02.
        Zastąpcie wszystkie znaczniki „uzupełnij” w nawiasach kwadratowych (reguła R1.04). -->
   <section class="card project">
-    <h2>[uzupełnij: nazwa projektu]</h2>
-    <p class="pitch">[uzupełnij: jedno zdanie – jaki problem rozwiązuje aplikacja i dla kogo]</p>
+    <h2>kms (nazwa tymczasowa)</h2>
+    <p class="pitch">Zbieranie i analiza danych treningowych osób aktywnych fizycznie</p>
     <table>
-      <tr><td>Autorzy</td><td>[uzupełnij: imiona i nazwiska, grupa]</td></tr>
-      <tr><td>Dla kogo</td><td>[uzupełnij: persona, np. „Anna, właścicielka kawiarni, chce przyjmować rezerwacje stolików online”]</td></tr>
-      <tr><td>Najważniejsze funkcje</td><td>[uzupełnij: 3 funkcje, np. lista stolików, rezerwacja, raport dla właściciela]</td></tr>
+      <tr><td>Autorzy</td><td>Mateusz Krówczyński, Szczepan Kurtek, Kacper Kukuła</td></tr>
+      <tr><td>Dla kogo</td><td>Trener personalny Michał</td></tr>
+      <tr><td>Najważniejsze funkcje</td><td>Układanie planów treningowych, wprowadzanie danych treningowych i ich analiza</td></tr>
     </table>
     <h3>Zmiany w projekcie</h3>
     <ul>
-      <li><b>LAB 01:</b> [uzupełnij: co zmieniliście, np. nazwa projektu, konta zespołu, wizytówka]</li>
+      <li><b>LAB 01:</b> Ustalanie tematu projektu, utworzenie repozytorium</li>
+      <li><b>LAB 02:</b> Encje JPA i dane startowe — tabele <code>exercise</code>, <code>trainee_profile</code>, <code>training_plan_template</code> (enum <code>MuscleGroup</code>, embeddable <code>BodyMetrics</code>)</li>
+      <li><b>LAB 03:</b> Relacje i skończony schemat: nowe tabele <code>workout_session</code> (trening podopiecznego) i <code>workout_exercise</code> (wykonane serie), plany z listą ćwiczeń (<code>training_plan_template_exercise</code>), profil podopiecznego połączony z kontem użytkownika, repozytorium <code>WorkoutSessionRepository</code></li>
+      <li><b>LAB 04:</b> Investor questions as repository queries: repositories for <code>exercise</code>, <code>training_plan_template</code>, <code>trainee_profile</code>, <code>workout_session</code> and <code>workout_exercise</code>;
+        P1 performed exercises for a muscle group from the heaviest weight (<code>WorkoutExerciseRepository</code>),
+        P2 trainees with at least one session in a period (<code>TraineeProfileRepository</code>, JPQL with join),
+        P3 most followed plan templates with session count and average duration (<code>WorkoutSessionRepository</code>, GROUP BY projection)</li>
+      <li><b>LAB 05:</b> REST API for workout sessions under <code>/api/workout-sessions</code> (<code>WorkoutSessionService</code>, <code>WorkoutSessionController</code>, DTO classes):
+        list and adding (POST), single session and the P3 report (<code>/report</code>),
+        search by trainee (<code>/search?traineeName=…</code>) and changing the perceived effort (PATCH <code>/{id}/perceived-effort</code>);
+        shared error handling in <code>ApiErrors</code> (<code>ProblemDetail</code>)</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
@@ -80,6 +90,10 @@
       <tr><td>REST API</td><td><code>/api/…</code> (od LAB 05)</td></tr>
       <tr><td>Dokumentacja API</td><td><a href="/swagger-ui.html"><code>/swagger-ui.html</code></a> (od LAB 05)</td></tr>
     </table>
+  </section>
+
+  <section class="card">
+    <img src="meme.webp" />
   </section>
 </main>
 </body>
