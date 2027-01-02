@@ -1,6 +1,7 @@
 package pl.wsb.biblioteka.room.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -8,6 +9,7 @@ import java.util.Set;
 /**
  * Salka do rezerwacji. Na razie bez klucza obcego do {@link Building}: relacja dojdzie na kolejnych zajęciach.
  */
+@Getter
 @Entity
 @Table(name = "room")
 public class Room {
@@ -49,23 +51,18 @@ public class Room {
         this.type = type;
     }
 
-    public Long getId() {
-        return id;
+    public void setBuilding(Building building) {
+        this.building = building;
     }
 
-    public String getName() {
-        return name;
+    public void update(String name, int capacity, int floor, RoomType type) {
+        this.name = name;
+        this.capacity = capacity;
+        this.floor = floor;
+        this.type = type;
     }
 
-    public int getCapacity() {
-        return capacity;
-    }
-
-    public int getFloor() {
-        return floor;
-    }
-
-    public RoomType getType() {
-        return type;
+    public Long getBuildingId() {
+        return building != null ? building.getId() : null;
     }
 }
