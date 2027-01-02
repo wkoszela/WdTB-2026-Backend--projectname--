@@ -9,6 +9,7 @@ import pl.wsb.biblioteka.room.application.RoomService;
 import pl.wsb.biblioteka.room.web.dto.CreateRoomRequest;
 import pl.wsb.biblioteka.room.web.dto.RoomDTO;
 
+import java.net.URI;
 import java.util.List;
 
 @AllArgsConstructor
@@ -29,6 +30,15 @@ public class RoomController {
         return service.findById(id);
     }
 
+    @GetMapping("/capacity/{capacity}")
+    public ResponseEntity<List<RoomDTO>> getRoomsByCapacity(
+            @PathVariable Long capacity
+    ) {
+        return ResponseEntity.ok(
+                service.getRoomsByCapacity(capacity)
+        );
+    }
+
     @PostMapping
     public ResponseEntity<RoomDTO> create(
             @Valid @RequestBody CreateRoomRequest request
@@ -36,7 +46,7 @@ public class RoomController {
         RoomDTO created = service.create(request);
 
         return ResponseEntity
-                .status(HttpStatus.CREATED)
+                .created(URI.create("/rooms/" + created.id()))
                 .body(created);
     }
 

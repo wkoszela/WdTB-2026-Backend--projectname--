@@ -19,4 +19,6 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
             order by r.name
             """)
     List<Room> withReservationStatus(@Param("status") ReservationStatus status);
+
+    List<Room> findByCapacityGreaterThan(Long capacity);
 }

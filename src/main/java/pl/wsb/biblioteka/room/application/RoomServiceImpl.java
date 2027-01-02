@@ -46,6 +46,21 @@ public class RoomServiceImpl implements RoomService {
         return toDto(room);
     }
 
+    @Transactional(readOnly = true)
+    public List<RoomDTO> getRoomsByCapacity(Long capacity) {
+        return roomRepository.findByCapacityGreaterThan(capacity)
+                .stream()
+                .map(room -> new RoomDTO(
+                        room.getId(),
+                        room.getName(),
+                        room.getCapacity(),
+                        room.getFloor(),
+                        room.getType(),
+                        room.getBuilding().getId()
+                ))
+                .toList();
+    }
+
     @Override
     public RoomDTO create(CreateRoomRequest request) {
 

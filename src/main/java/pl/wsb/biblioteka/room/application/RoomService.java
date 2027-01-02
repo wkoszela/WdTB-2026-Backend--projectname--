@@ -10,6 +10,8 @@ public interface RoomService {
 
     RoomDTO findById(Long id);
 
+    List<RoomDTO> getRoomsByCapacity(Long capacity);
+
     RoomDTO create(CreateRoomRequest request);
 
     RoomDTO update(Long id, CreateRoomRequest request);
