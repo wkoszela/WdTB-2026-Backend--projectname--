@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import pl.wsb.biblioteka.common.exceptions.RoomNotFoundException;
 import pl.wsb.rules.examples.cafe.booking.application.ReservationNotFoundException;
 import pl.wsb.rules.examples.cafe.booking.application.TableTooSmallException;
 
@@ -19,6 +20,11 @@ public class ApiErrors {
     @ExceptionHandler(TableTooSmallException.class)
     public ProblemDetail tableTooSmall(TableTooSmallException e) {
         return problem(HttpStatus.CONFLICT, "Za mały stolik", e);
+    }
+
+    @ExceptionHandler(RoomNotFoundException.class)
+    public ProblemDetail roomNotFound(RoomNotFoundException e) {
+        return problem(HttpStatus.NOT_FOUND, "Nie znaleziono pokoju", e);
     }
 
     private static ProblemDetail problem(HttpStatus status, String title, RuntimeException e) {
